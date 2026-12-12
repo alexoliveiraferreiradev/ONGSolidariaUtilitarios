@@ -21,7 +21,7 @@ Shared kernel dos microsserviços da **ONG Solidária**: o código-base comum qu
 | Doação | `IDoacaoRecebidaIntegrationEvent`, `IDoacaoProcessadaIntegrationEvent`, `IDoacaoRejeitadaIntegrationEvent` |
 | Usuário | `IUsuarioCriadoIntegrationEvent`, `IUsuarioDesativadoIntegrationEvent` |
 
-Todo evento herda de `IEvent`, com `EventId` e `CreatedAt`. Mudar um contrato muda a mensagem de quem publica e de quem consome: trate qualquer alteração aqui como mudança de contrato entre serviços.
+Todo evento herda de `IEvent`, com `EventId` e `CreatedAt`. O status da campanha usa o enum `StatusCampanha` (`Ativa`, `Cancelada`, `Concluida`), também definido em `ONGSolidaria.Utilitarios.Contratos`. Mudar um contrato muda a mensagem de quem publica e de quem consome: trate qualquer alteração aqui como mudança de contrato entre serviços.
 
 ## Como usar
 
