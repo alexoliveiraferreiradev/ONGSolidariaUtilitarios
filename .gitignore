@@ -1,0 +1,47 @@
+# Saída de build
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio, Rider e VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Pacotes NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# Resultados de testes e cobertura
+[Tt]est[Rr]esult*/
+*.trx
+coverage*.json
+coverage*.xml
+*.coverage
+*.coveragexml
+
+# Configurações locais e segredos
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+.env
+*.pfx
+*.p12
+
+# Sistema operacional
+Thumbs.db
+.DS_Store

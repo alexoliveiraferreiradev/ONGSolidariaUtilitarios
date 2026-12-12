@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ONGSolidaria.Utilitarios.Contratos/ONGSolidaria.Utilitarios.Contratos.csproj" />
+    <Project Path="src/ONGSolidaria.Utilitarios.Infraestrutura/ONGSolidaria.Utilitarios.Infraestrutura.csproj" />
+    <Project Path="src/ONGSolidaria.Utilitarios.API/ONGSolidaria.Utilitarios.API.csproj" Id="0009edc6-82e9-4fc0-9e9b-c428d9adc94a" />
+    <Project Path="src/ONGSolidaria.Utilitarios.Dominios/ONGSolidaria.Utilitarios.Dominios.csproj" />
+  </Folder>
+</Solution>
