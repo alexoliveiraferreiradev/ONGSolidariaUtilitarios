@@ -1,0 +1,84 @@
+name: Publicar pacotes NuGet
+
+# Publica uma versão quando uma tag vX.Y.Z é enviada (git tag v1.0.0 && git push origin v1.0.0).
+# Também pode ser disparado à mão em Actions, informando a versão.
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versão a publicar (ex.: 1.0.0 ou 1.1.0-beta.1)'
+        required: true
+
+permissions:
+  contents: read
+  id-token: write   # Trusted Publishing: o nuget.org confere o token OIDC do GitHub, sem API key guardada
+
+# Nunca duas publicações ao mesmo tempo; uma nova não cancela a que está em andamento.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  DOTNET_VERSION: 10.0.x
+  SOLUTION: ONGSolidaria.Utilitarios.slnx
+  ARTIFACTS: artifacts
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      # Tag v1.2.3 -> 1.2.3; no disparo manual, a versão informada.
+      - name: Definir a versão
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            VERSION="$INPUT_VERSION"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+            echo "Versão inválida: '$VERSION'. Use o formato 1.2.3 ou 1.2.3-beta.1."
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "Publicando a versão $VERSION"
+
+      - name: Restore
+        run: dotnet restore ${{ env.SOLUTION }}
+
+      - name: Build
+        run: dotnet build ${{ env.SOLUTION }} --configuration Release --no-restore -p:Version=${{ env.VERSION }}
+
+      - name: Pack
+        run: dotnet pack ${{ env.SOLUTION }} --configuration Release --no-build -p:Version=${{ env.VERSION }} --output ${{ env.ARTIFACTS }}
+
+      # Os pacotes ficam anexados ao run, para conferir o que foi publicado.
+      - name: Guardar os pacotes no run
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-${{ env.VERSION }}
+          path: ${{ env.ARTIFACTS }}
+
+      - name: Login no NuGet (Trusted Publishing)
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}   # nome do perfil no nuget.org (variável do repositório), não o e-mail
+
+      # O push do .nupkg leva junto o .snupkg (símbolos). --skip-duplicate: versão já publicada não quebra o run.
+      - name: Publicar no nuget.org
+        run: >
+          dotnet nuget push "${{ env.ARTIFACTS }}/*.nupkg"
+          --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate
