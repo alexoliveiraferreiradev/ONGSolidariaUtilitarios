@@ -25,11 +25,25 @@ Todo evento herda de `IEvent`, com `EventId` e `CreatedAt`. O status da campanha
 
 ## Como usar
 
-Referencie o projeto que precisar no microsserviço:
+Os pacotes estão publicados no [nuget.org](https://www.nuget.org/profiles/alex.ferreira.dev). Instale no microsserviço só os que ele usar:
+
+| Pacote | Instalação |
+| :--- | :--- |
+| [`ONGSolidaria.Utilitarios.Dominios`](https://www.nuget.org/packages/ONGSolidaria.Utilitarios.Dominios) | `dotnet add package ONGSolidaria.Utilitarios.Dominios` |
+| [`ONGSolidaria.Utilitarios.Contratos`](https://www.nuget.org/packages/ONGSolidaria.Utilitarios.Contratos) | `dotnet add package ONGSolidaria.Utilitarios.Contratos` |
+| [`ONGSolidaria.Utilitarios.Infraestrutura`](https://www.nuget.org/packages/ONGSolidaria.Utilitarios.Infraestrutura) | `dotnet add package ONGSolidaria.Utilitarios.Infraestrutura` |
+| [`ONGSolidaria.Utilitarios.API`](https://www.nuget.org/packages/ONGSolidaria.Utilitarios.API) | `dotnet add package ONGSolidaria.Utilitarios.API` |
+
+Ou direto no `.csproj`:
 
 ```xml
-<ProjectReference Include="..\..\..\ONGSolidaria.Utilitarios\src\ONGSolidaria.Utilitarios.Dominios\ONGSolidaria.Utilitarios.Dominios.csproj" />
+<ItemGroup>
+  <PackageReference Include="ONGSolidaria.Utilitarios.Dominios" Version="1.0.1" />
+  <PackageReference Include="ONGSolidaria.Utilitarios.Contratos" Version="1.0.1" />
+</ItemGroup>
 ```
+
+O `ONGSolidaria.Utilitarios.API` já traz o `ONGSolidaria.Utilitarios.Dominios` como dependência.
 
 Exemplos:
 
@@ -46,6 +60,18 @@ app.UseMiddleware<ExceptionMiddleware>();
 // Regra de domínio
 AssertionConcern.AssertArgumentEmpty(nome, "O nome é obrigatório.");
 ```
+
+## Publicação
+
+Cada pacote tem a própria versão na tag `<Version>` do seu `.csproj`. A cada push na `main` que mexa no código, o pipeline `.github/workflows/nuget.yml` empacota tudo e publica no nuget.org só as versões que ainda não existem lá (login por Trusted Publishing, sem API key).
+
+Para lançar uma versão, suba a `<Version>` do pacote que mudou seguindo SemVer:
+
+- **correção** (`1.0.1`): conserto que não muda o uso;
+- **funcionalidade** (`1.1.0`): algo novo, sem quebrar quem já usa;
+- **quebra** (`2.0.0`): mudança que exige alteração em quem consome, como renomear um campo de um evento de integração.
+
+Se o código de um pacote mudar sem subir a `<Version>`, nada é publicado. Ao subir o `Dominios` por uma mudança usada pela `API`, suba as duas.
 
 ## Requisitos
 
