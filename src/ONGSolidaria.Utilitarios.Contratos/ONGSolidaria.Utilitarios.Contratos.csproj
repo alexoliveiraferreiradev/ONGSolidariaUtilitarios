@@ -6,4 +6,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <PackageId>ONGSolidaria.Utilitarios.Contratos</PackageId>
+    <Description>Contratos dos eventos de integração trocados entre os microsserviços da ONG Solidária: campanhas, doações e usuários.</Description>
+    <PackageTags>ong-solidaria;shared-kernel;integration-events;messaging</PackageTags>
+  </PropertyGroup>
+
 </Project>

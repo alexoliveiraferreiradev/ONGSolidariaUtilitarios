@@ -6,4 +6,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <PackageId>ONGSolidaria.Utilitarios.Dominios</PackageId>
+    <Description>Base do domínio dos microsserviços da ONG Solidária: entidade base, aggregate root, unit of work, DomainException, validações (AssertionConcern), resultado paginado e tags de health check.</Description>
+    <PackageTags>ong-solidaria;shared-kernel;ddd;domain</PackageTags>
+  </PropertyGroup>
+
 </Project>

@@ -6,6 +6,12 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <PackageId>ONGSolidaria.Utilitarios.Infraestrutura</PackageId>
+    <Description>Configurações tipadas e validadas de SQL Server, RabbitMQ e Redis para os microsserviços da ONG Solidária.</Description>
+    <PackageTags>ong-solidaria;shared-kernel;configuration;sql-server;rabbitmq;redis</PackageTags>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
   </ItemGroup>
