@@ -1,6 +1,6 @@
 ﻿<Project>
 
-  <!-- Metadados comuns aos pacotes NuGet do shared kernel. Cada .csproj define a própria Description e PackageTags. -->
+  <!-- Metadados comuns aos pacotes NuGet do shared kernel. Cada .csproj define o PackageId, a Version, a Description e as PackageTags. -->
   <PropertyGroup>
     <Authors>Alex Oliveira Ferreira</Authors>
     <Company>ONG Solidária</Company>
@@ -12,9 +12,6 @@
     <RepositoryUrl>https://github.com/alexoliveiraferreiradev/ONGSolidariaUtilitarios</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
-
-    <!-- Versão padrão para builds locais; no CD ela vem da tag (dotnet pack -p:Version=1.0.0). -->
-    <Version>0.0.0-local</Version>
 
     <!-- Símbolos e documentação XML junto com o pacote (IntelliSense para quem consome). -->
     <IncludeSymbols>true</IncludeSymbols>

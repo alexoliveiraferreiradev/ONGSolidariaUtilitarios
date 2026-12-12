@@ -8,6 +8,8 @@
 
   <PropertyGroup>
     <PackageId>ONGSolidaria.Utilitarios.Infraestrutura</PackageId>
+    <!-- Versão deste pacote. Suba a cada mudança publicada (SemVer); o CD só publica versões que ainda não existem no nuget.org. -->
+    <Version>1.0.0</Version>
     <Description>Configurações tipadas e validadas de SQL Server, RabbitMQ e Redis para os microsserviços da ONG Solidária.</Description>
     <PackageTags>ong-solidaria;shared-kernel;configuration;sql-server;rabbitmq;redis</PackageTags>
   </PropertyGroup>
