@@ -2,6 +2,6 @@
 {
     public interface IIntegrationEventPublisher
     {
-        Task PublishAsync<T>(T integrationEvent, CancellationToken cancellationToken = default) where T : class,IEvent;
+        Task PublishAsync<T>(object integrationEvent, CancellationToken cancellationToken = default) where T : class,IEvent;
     }
 }
