@@ -7,5 +7,6 @@ namespace ONGSolidaria.Utilitarios.Contratos.Contratos
         Guid UsuarioId { get; }
         string Nome { get; }
         string Email { get; }
+        string Documento { get; }
     }
 }
