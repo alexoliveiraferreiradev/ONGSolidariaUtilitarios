@@ -25,8 +25,7 @@ namespace ONGSolidaria.Utilitarios.API.Middlewares
                 await _next(httpContext);
             }
             catch (OperationCanceledException) when (httpContext.RequestAborted.IsCancellationRequested)
-            {
-                // Cliente cancelou a requisição: não é erro do servidor.
+            {                
                 _logger.LogInformation("Requisição cancelada pelo cliente: {Path}", httpContext.Request.Path);
                 if (!httpContext.Response.HasStarted)
                 {

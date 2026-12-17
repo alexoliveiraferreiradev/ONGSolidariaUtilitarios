@@ -9,7 +9,7 @@
   <PropertyGroup>
     <PackageId>ONGSolidaria.Utilitarios.API</PackageId>
     <!-- Versão deste pacote. Suba a cada mudança publicada (SemVer); o CD só publica versões que ainda não existem no nuget.org. -->
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Description>Middleware de tratamento de exceções com ProblemDetails para as APIs ASP.NET Core da ONG Solidária.</Description>
     <PackageTags>ong-solidaria;shared-kernel;aspnetcore;problem-details;middleware</PackageTags>
   </PropertyGroup>
